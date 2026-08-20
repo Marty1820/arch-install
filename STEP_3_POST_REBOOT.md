@@ -83,8 +83,10 @@ unace
 unrar
 unzip
 upower
+vlc
 vulkan-intel
 wget
+wireshark-qt
 wl-clipboard
 wlsunset
 xdg-user-dirs
@@ -357,6 +359,18 @@ Edit PAM modules in `/etc/pamd/` or `/usr/lib/pam.d/` by adding the following li
 #%PAM-1.0
 auth  sufficient  pam_fprintd.so
 # rest of existing config
+```
+
+---
+
+## 10. GTK Theme
+
+The names to use are the folder name's located in `$HOME/.local/share/themes/` and `$HOME/.local/share/icons/`
+
+```bash
+gsetting set org.gnome.desktop.wm.preferences theme "THEMES-FOLDER-NAME"
+gsetting set org.gnome.desktop.interface gtk-theme "THEMES-FOLDER-NAME"
+gsetting set org.gnome.desktop.interface icon-theme "ICONS-FOLDER-NAME"
 ```
 
 ---
