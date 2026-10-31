@@ -16,6 +16,8 @@ Followed by the list below
 nerd-fonts
 
 7zip
+arm-none-eabi-gcc
+arm-none-eabi-newlib
 awww
 base
 base-devel
@@ -24,9 +26,9 @@ bc
 blueman
 brightnessctl
 btop
-btrfs-progs
 cabextract
 chromium
+cmake
 dosfstools
 dpkg
 efivar
@@ -39,6 +41,7 @@ framework-system
 fuzzel
 fwupd
 git
+git-delta
 gtk4-layer-shell
 gvfs
 hypridle
@@ -62,11 +65,13 @@ ntfsprogs
 nvme-cli
 pipewire-pulse
 playerctl
+podman-compose
 python-requests
 rebuild-detector
 reflector
 rsync
 sbctl
+screen
 sg3_utils
 starship
 stow
@@ -85,10 +90,10 @@ unzip
 upower
 vlc
 vulkan-intel
+waybar
 wget
 wireshark-qt
 wl-clipboard
-wlsunset
 xdg-user-dirs
 xdg-utils
 xfsprogs
@@ -158,16 +163,15 @@ Now that Secure Boot is active, we can bind the LUKS key to the TPM.
 1.  **Bind TPM**: (Change the drive to your encrypted partition)
 
     ```bash
-    systemd-cryptenroll /dev/nvme0n1p2 --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=0+2+4+7:sha256
+    systemd-cryptenroll /dev/nvme0n1p2 --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=0+2+7:sha256
     ```
     - If the command fails, run it without `--wipe-slot=tpm2`
       Note: PCR measures
     * 0: UEFI firmware Code and Settings
     * 2: UEFI GPT Partition table
-    * 4: Bootloader & Boot config
     * 7: Secure Boot state
 
-2.  **Final Reboot**:
+1.  **Final Reboot**:
     ```bash
     reboot
     ```
@@ -216,7 +220,7 @@ paru --version
 Install Aur packages.
 
 ```bash
-paru -Sy ashell mpremote zen-browser-bin
+paru -Sy mpremote wluma zen-browser-bin
 ```
 
 ---
@@ -254,15 +258,6 @@ systemctl mask systemd-rfkill.socket
 Create rules for low-battery hibernation, backlight permissions, and shared mounts.
 
 ```bash
-tee /etc/udev/rules.d/60-backlight-permissions.rules > /dev/null <<EOF
-# Enable video group to control backlight permissions
-# /etc/udev/rules.d/60-backlight-permissions.rules
-ACTION=="add", SUBSYSTEM=="backlight", RUN+="/bin/chgrp video /sys/class/backlight/%k/brightness"
-ACTION=="add", SUBSYSTEM=="backlight", RUN+="/bin/chmod g+w /sys/class/backlight/%k/brightness"
-ACTION=="add", SUBSYSTEM=="leds", RUN+="/bin/chgrp video /sys/class/leds/%k/brightness"
-ACTION=="add", SUBSYSTEM=="leds", RUN+="/bin/chmod g+w /sys/class/leds/%k/brightness"
-EOF
-
 tee /etc/udev/rules.d/80-udisks.rules > /dev/null <<EOF
 # Setup shared mount points
 # /etc/udev/rules.d/80-udisks.rules
