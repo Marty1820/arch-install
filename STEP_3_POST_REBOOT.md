@@ -19,8 +19,6 @@ nerd-fonts
 arm-none-eabi-gcc
 arm-none-eabi-newlib
 awww
-base
-base-devel
 bat
 bc
 blueman
@@ -42,16 +40,13 @@ fuzzel
 fwupd
 git
 git-delta
-gtk4-layer-shell
 gvfs
 hypridle
 hyprlock
 hyprpolkitagent
-intel-ucode
 jq
 kitty
 libnotify
-linux
 linux-firmware
 ly
 man-db
@@ -60,19 +55,16 @@ neovim
 networkmanager
 niri
 nm-connection-editor
-npm
 ntfsprogs
 nvme-cli
 pipewire-pulse
 playerctl
-podman-compose
 python-requests
 rebuild-detector
 reflector
 rsync
 sbctl
 screen
-sg3_utils
 starship
 stow
 sudo
@@ -92,7 +84,6 @@ vlc
 vulkan-intel
 waybar
 wget
-wireshark-qt
 wl-clipboard
 xdg-user-dirs
 xdg-utils
@@ -209,7 +200,7 @@ pacman -Sy --needed --noconfirm base-devel git
 TEMP_DIR=$(mktemp -d)
 git clone https://aur.archlinux.org/paru.git "$TEMP_DIR/paru"
 cd "$TEMP_DIR/paru"
-makepkg -si --noconfirm
+makepkg -si
 cd /
 rm -rf "$TEMP_DIR"
 
